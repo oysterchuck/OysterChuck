@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyster Chuck by Terramare — Raw Bar para Eventos Privados</title>
+<meta name="description" content="Barras crudas de autor para eventos privados. Ostiones, almejas, tostadas, ceviches y ronqueo de atún en el Bajío y Ciudad de México.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f7f5f0;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #6b6b6b;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.2);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-primary); display: flex; justify-content: center; }
+  .oc-root { font-family: 'Inter', sans-serif; color: var(--color-text-primary); background: var(--color-background-primary); max-width: 680px; width: 100%; }
+  .hero { background: #0a1f1a; color: #f5f0e8; padding: 2.5rem 2rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .hero-pattern { position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(circle at 20% 30%, #c9a96e 1px, transparent 1px), radial-gradient(circle at 80% 70%, #c9a96e 1px, transparent 1px); background-size: 40px 40px, 60px 60px; }
+  .lang-btn { position: absolute; top: 1rem; right: 1rem; z-index: 10; background: rgba(201,169,110,0.15); border: 0.5px solid rgba(201,169,110,0.45); color: #c9a96e; border-radius: 100px; padding: 5px 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; cursor: pointer; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+  .lang-btn:hover { background: rgba(201,169,110,0.25); }
+  .logo-area { position: relative; z-index: 1; margin-bottom: 1.5rem; }
+  .logo-oyster, .logo-chuck { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 0.18em; color: #f5f0e8; line-height: 1; }
+  .logo-by { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 0.3em; color: rgba(201,169,110,0.7); text-transform: uppercase; margin-top: 6px; }
+  .divider-gold { width: 48px; height: 1px; background: #c9a96e; margin: 1.25rem auto; }
+  .hero-headline { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; font-style: italic; color: #f5f0e8; margin: 1.25rem 0 0.75rem; line-height: 1.4; position: relative; z-index: 1; }
+  .hero-sub { font-size: 14px; color: rgba(245,240,232,0.65); line-height: 1.7; max-width: 480px; margin: 0 auto; font-weight: 300; position: relative; z-index: 1; }
+  .services-section { padding: 2.5rem 1.5rem; background: var(--color-background-primary); }
+  .section-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6d3b; text-align: center; margin-bottom: 0.5rem; font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; text-align: center; margin-bottom: 0.5rem; color: var(--color-text-primary); }
+  .section-sub { font-size: 13px; color: var(--color-text-secondary); text-align: center; margin-bottom: 2rem; line-height: 1.6; }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .service-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1rem; }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; margin-bottom: 4px; color: var(--color-text-primary); margin-top: 10px; }
+  .service-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; font-weight: 300; }
+  .upgrade-section { background: #0a1f1a; color: #f5f0e8; padding: 2.5rem 1.5rem; text-align: center; }
+  .upgrade-section .section-label { color: #c9a96e; }
+  .upgrade-section .section-title { color: #f5f0e8; }
+  .upgrade-section .section-sub { color: rgba(245,240,232,0.6); }
+  .upgrade-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1.25rem 0; }
+  .pill { background: rgba(201,169,110,0.12); border: 0.5px solid rgba(201,169,110,0.35); color: #c9a96e; border-radius: 100px; padding: 6px 14px; font-size: 12px; font-weight: 400; letter-spacing: 0.03em; }
+  .upgrade-note { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: rgba(245,240,232,0.75); margin-top: 1rem; line-height: 1.5; }
+  .locations-section { padding: 2.5rem 1.5rem; background: var(--color-background-primary); }
+  .locations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1.5rem; }
+  .location-chip { background: rgba(138,109,59,0.06); border: 0.5px solid rgba(138,109,59,0.35); border-radius: var(--border-radius-md); padding: 10px 8px; text-align: center; }
+  .location-chip .city { font-size: 12px; font-weight: 500; color: #8a6d3b; display: block; margin-top: 4px; }
+  .for-whom-section { background: var(--color-background-secondary); padding: 2.5rem 1.5rem; border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 1.5rem; }
+  .audience-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1rem; text-align: center; }
+  .audience-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .audience-card .title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .audience-card .desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; font-weight: 300; margin-bottom: 12px; }
+  .cta-small { display: inline-block; background: #0a1f1a; color: #c9a96e; border: 0.5px solid rgba(138,109,59,0.5); border-radius: 100px; padding: 7px 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; text-transform: uppercase; }
+  .cta-small:hover { background: #0f2b24; }
+  .form-overlay { display: none; background: rgba(10,31,26,0.6); padding: 1.5rem; }
+  .form-wrap { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1.5rem; max-width: 520px; margin: 0 auto; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; margin-bottom: 4px; color: var(--color-text-primary); }
+  .form-sub { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .form-group label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; font-size: 13px; padding: 8px 10px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-primary); font-family: 'Inter', sans-serif; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-actions { display: flex; gap: 10px; margin-top: 1rem; align-items: center; }
+  .btn-submit { background: #0a1f1a; color: #c9a96e; border: none; border-radius: 100px; padding: 10px 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+  .btn-cancel { background: transparent; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 100px; padding: 10px 20px; font-size: 12px; cursor: pointer; }
+  .form-note { font-size: 11px; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; }
+  .contact-section { background: #0a1f1a; color: #f5f0e8; padding: 2.5rem 1.5rem; text-align: center; }
+  .contact-section .section-label { color: #c9a96e; }
+  .contact-section .section-title { color: #f5f0e8; }
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1.5rem 0; }
+  .contact-card { background: rgba(255,255,255,0.05); border: 0.5px solid rgba(201,169,110,0.25); border-radius: var(--border-radius-lg); padding: 1.25rem; display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; cursor: pointer; }
+  .contact-card:hover { background: rgba(255,255,255,0.08); }
+  .contact-card .icon-wrap { width: 40px; height: 40px; border-radius: 50%; background: rgba(201,169,110,0.12); border: 0.5px solid rgba(201,169,110,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-card .c-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.45); margin-bottom: 3px; font-weight: 300; }
+  .contact-card .c-value { font-size: 13px; color: #f5f0e8; font-weight: 400; }
+  .footer { background: #050f0d; color: rgba(245,240,232,0.3); text-align: center; padding: 1.25rem; font-size: 11px; letter-spacing: 0.04em; }
+  .footer span { color: #c9a96e; }
+  @media (max-width: 560px) {
+    .services-grid, .contact-cards, .form-row { grid-template-columns: 1fr; }
+    .audience-grid, .locations-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="oc-root">
+
+  <div class="hero">
+    <div class="hero-pattern"></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+
+    <div class="logo-area">
+      <div class="logo-oyster">OYSTER</div>
+      <div class="logo-chuck">CHUCK</div>
+      <div class="logo-by">by Terramare</div>
+    </div>
+
+    <div class="divider-gold"></div>
+    <div class="hero-headline" data-key="heroHeadline">La experiencia de mar que tu evento merece</div>
+    <p class="hero-sub" data-key="heroSub">Barras crudas de autor para eventos privados. Llevamos el océano a tu mesa — con el nivel y la elegancia que tu ocasión exige.</p>
+  </div>
+
+  <div class="services-section">
+    <div class="section-label" data-key="servLabel">Lo que ofrecemos</div>
+    <div class="section-title" data-key="servTitle">Nuestros servicios</div>
+    <p class="section-sub" data-key="servSub">Cada barra es diseñada a medida para tu evento</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="ti ti-fish" style="color:#8a6d3b;font-size:22px;" aria-hidden="true"></i>
+        <div class="service-name" data-key="s1name">Barra de Ostiones</div>
+        <p class="service-desc" data-key="s1desc">Ostiones frescos servidos en hielo, con salsas de autor y complementos seleccionados.</p>
+      </div>
+      <div class="service-card">
+        <i class="ti ti-droplet" style="color:#8a6d3b;font-size:22px;" aria-hidden="true"></i>
+        <div class="service-name" data-key="s2name">Almejas &amp; Mariscos</div>
+        <p class="service-desc" data-key="s2desc">Almejas y mariscos frescos en su punto, servidos al estilo raw bar clásico.</p>
+      </div>
+      <div class="service-card">
+        <i class="ti ti-bread" style="color:#8a6d3b;font-size:22px;" aria-hidden="true"></i>
+        <div class="service-name" data-key="s3name">Tostadas &amp; Ceviches</div>
+        <p class="service-desc" data-key="s3desc">Tostadas de mar y ceviches de autor con ingredientes de la más alta calidad.</p>
+      </div>
+      <div class="service-card" style="border-color:rgba(138,109,59,0.4);background:rgba(138,109,59,0.04);">
+        <i class="ti ti-chef-hat" style="color:#8a6d3b;font-size:22px;" aria-hidden="true"></i>
+        <div class="service-name" data-key="s4name">Ronqueo de Atún</div>
+        <p class="service-desc" data-key="s4desc">Espectáculo gastronómico en vivo — el corte artesanal del atún directo en tu evento.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="upgrade-section">
+    <div class="section-label" data-key="upLabel">Personalización</div>
+    <div class="divider-gold"></div>
+    <div class="section-title" style="font-size:22px;margin-top:0.5rem;" data-key="upTitle">Hazlo tuyo. Sin límites.</div>
+    <p class="section-sub" style="margin-top:0.5rem;" data-key="upSub">Cada servicio puede elevarse con los ingredientes más exclusivos del mar</p>
+    <div class="upgrade-pills">
+      <span class="pill"><i class="ti ti-crown" style="font-size:12px;margin-right:5px;" aria-hidden="true"></i><span data-key="p1">Patas de King Crab</span></span>
+      <span class="pill"><i class="ti ti-diamond" style="font-size:12px;margin-right:5px;" aria-hidden="true"></i><span data-key="p2">Caviar</span></span>
+      <span class="pill" data-key="p3">Camarones Jumbo</span>
+      <span class="pill" data-key="p4">Langosta</span>
+      <span class="pill" data-key="p5">Erizo de Mar</span>
+      <span class="pill" data-key="p6">Lo que imagines</span>
+    </div>
+    <p class="upgrade-note" data-key="upNote">"Lo importante es que dejes volar tu imaginación."</p>
+  </div>
+
+  <div class="locations-section">
+    <div class="section-label" data-key="locLabel">Cobertura</div>
+    <div class="section-title" data-key="locTitle">¿Dónde estamos?</div>
+    <div class="locations-grid">
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">Querétaro</span></div>
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">San Miguel de Allende</span></div>
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">Guanajuato</span></div>
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">León</span></div>
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">San Luis Potosí</span></div>
+      <div class="location-chip"><i class="ti ti-map-pin" style="font-size:18px;color:#8a6d3b;" aria-hidden="true"></i><span class="city">Ciudad de México</span></div>
+    </div>
+  </div>
+
+  <div class="for-whom-section">
+    <div class="section-label" data-key="audLabel">Nuestros clientes</div>
+    <div class="section-title" data-key="audTitle">¿Para quién?</div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="icon" aria-hidden="true"><i class="ti ti-users" style="color:#8a6d3b;font-size:20px;"></i></div>
+        <div class="title" data-key="a1title">Eventos privados</div>
+        <p class="desc" data-key="a1desc">Cumpleaños, reuniones familiares y celebraciones íntimas</p>
+        <button class="cta-small" data-key="ctaBtn" onclick="openForm('Particular')">Contáctanos aquí</button>
+      </div>
+      <div class="audience-card">
+        <div class="icon" aria-hidden="true"><i class="ti ti-heart" style="color:#8a6d3b;font-size:20px;"></i></div>
+        <div class="title" data-key="a2title">Wedding planners</div>
+        <p class="desc" data-key="a2desc">La barra cruda perfecta para bodas y compromisos</p>
+        <button class="cta-small" data-key="ctaBtn" onclick="openForm('Wedding Planner')">Contáctanos aquí</button>
+      </div>
+      <div class="audience-card">
+        <div class="icon" aria-hidden="true"><i class="ti ti-calendar-event" style="color:#8a6d3b;font-size:20px;"></i></div>
+        <div class="title" data-key="a3title">Event planners</div>
+        <p class="desc" data-key="a3desc">Solución gourmet llave en mano para tus eventos</p>
+        <button class="cta-small" data-key="ctaBtn" onclick="openForm('Event Planner')">Contáctanos aquí</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-overlay" id="formOverlay">
+    <div class="form-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.25rem;">
+        <div>
+          <div class="form-title" data-key="formTitle">Cotiza tu evento</div>
+          <p class="form-sub" data-key="formSub">Escríbenos y nos ponemos en contacto a la brevedad</p>
+        </div>
+        <button onclick="closeForm()" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:20px;line-height:1;padding:0;" aria-label="Cerrar"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-nombre" data-key="lNombre">Nombre</label>
+          <input type="text" id="f-nombre" data-key-ph="phNombre" placeholder="Tu nombre" />
+        </div>
+        <div class="form-group">
+          <label for="f-apellido" data-key="lApellido">Apellido</label>
+          <input type="text" id="f-apellido" data-key-ph="phApellido" placeholder="Tu apellido" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-tipo" data-key="lTipo">Tipo de cliente</label>
+        <select id="f-tipo">
+          <option value="Particular" data-key="optPart">Particular</option>
+          <option value="Empresarial" data-key="optEmp">Empresarial</option>
+          <option value="Wedding Planner">Wedding Planner</option>
+          <option value="Event Planner">Event Planner</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-cel" data-key="lCel">Celular</label>
+          <input type="tel" id="f-cel" placeholder="442 000 0000" />
+        </div>
+        <div class="form-group">
+          <label for="f-email" data-key="lEmail">Correo electrónico</label>
+          <input type="email" id="f-email" data-key-ph="phEmail" placeholder="tu@correo.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-msg" data-key="lMsg">Mensaje</label>
+        <textarea id="f-msg" data-key-ph="phMsg" placeholder="Cuéntanos sobre tu evento: fecha, lugar, número de invitados y lo que imaginas..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn-submit" id="btnSubmit" data-key="btnSend" onclick="submitForm()">Enviar mensaje</button>
+        <button class="btn-cancel" data-key="btnCancel" onclick="closeForm()">Cancelar</button>
+      </div>
+      <p class="form-status" id="formStatus" style="display:none;font-size:12px;margin-top:10px;line-height:1.5;"></p>
+      <p class="form-note" data-key="formNote"><i class="ti ti-info-circle" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Tu mensaje se enviará a contacto@egretta.mx con los datos del formulario.</p>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="section-label" data-key="conLabel">Contáctanos</div>
+    <div class="divider-gold"></div>
+    <div class="section-title" style="font-size:22px;margin-top:0.5rem;" data-key="conTitle">Estamos listos para tu evento</div>
+    <p style="font-size:13px;color:rgba(245,240,232,0.55);margin-top:0.5rem;line-height:1.6;" data-key="conSub">Escríbenos por el canal que prefieras</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:contacto@egretta.mx">
+        <div class="icon-wrap" aria-hidden="true"><i class="ti ti-mail" style="font-size:18px;color:#c9a96e;"></i></div>
+        <div>
+          <div class="c-label" data-key="emailLabel">Correo</div>
+          <div class="c-value">contacto@egretta.mx</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://wa.me/524422247051" target="_blank" rel="noopener">
+        <div class="icon-wrap" aria-hidden="true"><i class="ti ti-brand-whatsapp" style="font-size:18px;color:#c9a96e;"></i></div>
+        <div>
+          <div class="c-label">WhatsApp</div>
+          <div class="c-value">442 224 7051</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Oyster Chuck</span> &nbsp;·&nbsp; <span data-key="footerTag">Raw Bar para Eventos Privados</span>
+  </div>
+
+</div>
+
+<script>
+var lang = 'es';
+var WEB3FORMS_ACCESS_KEY = '280ec880-ac41-4a49-a55d-7acf8d9d0640';
+var texts = {
+  es: {
+    heroHeadline: 'La experiencia de mar que tu evento merece',
+    heroSub: 'Barras crudas de autor para eventos privados. Llevamos el océano a tu mesa — con el nivel y la elegancia que tu ocasión exige.',
+    servLabel: 'Lo que ofrecemos', servTitle: 'Nuestros servicios', servSub: 'Cada barra es diseñada a medida para tu evento',
+    s1name: 'Barra de Ostiones', s1desc: 'Ostiones frescos servidos en hielo, con salsas de autor y complementos seleccionados.',
+    s2name: 'Almejas & Mariscos', s2desc: 'Almejas y mariscos frescos en su punto, servidos al estilo raw bar clásico.',
+    s3name: 'Tostadas & Ceviches', s3desc: 'Tostadas de mar y ceviches de autor con ingredientes de la más alta calidad.',
+    s4name: 'Ronqueo de Atún', s4desc: 'Espectáculo gastronómico en vivo — el corte artesanal del atún directo en tu evento.',
+    upLabel: 'Personalización', upTitle: 'Hazlo tuyo. Sin límites.', upSub: 'Cada servicio puede elevarse con los ingredientes más exclusivos del mar',
+    p1: 'Patas de King Crab', p2: 'Caviar', p3: 'Camarones Jumbo', p4: 'Langosta', p5: 'Erizo de Mar', p6: 'Lo que imagines',
+    upNote: '"Lo importante es que dejes volar tu imaginación."',
+    locLabel: 'Cobertura', locTitle: '¿Dónde estamos?',
+    audLabel: 'Nuestros clientes', audTitle: '¿Para quién?',
+    a1title: 'Eventos privados', a1desc: 'Cumpleaños, reuniones familiares y celebraciones íntimas',
+    a2title: 'Wedding planners', a2desc: 'La barra cruda perfecta para bodas y compromisos',
+    a3title: 'Event planners', a3desc: 'Solución gourmet llave en mano para tus eventos',
+    ctaBtn: 'Contáctanos aquí',
+    formTitle: 'Cotiza tu evento', formSub: 'Escríbenos y nos ponemos en contacto a la brevedad',
+    lNombre: 'Nombre', lApellido: 'Apellido', lTipo: 'Tipo de cliente', lCel: 'Celular', lEmail: 'Correo electrónico', lMsg: 'Mensaje',
+    phNombre: 'Tu nombre', phApellido: 'Tu apellido', phEmail: 'tu@correo.com',
+    phMsg: 'Cuéntanos sobre tu evento: fecha, lugar, número de invitados y lo que imaginas...',
+    optPart: 'Particular', optEmp: 'Empresarial',
+    btnSend: 'Enviar mensaje', btnCancel: 'Cancelar',
+    formNote: 'Tu mensaje se enviará a contacto@egretta.mx con los datos del formulario.',
+    conLabel: 'Contáctanos', conTitle: 'Estamos listos para tu evento', conSub: 'Escríbenos por el canal que prefieras',
+    emailLabel: 'Correo', footerTag: 'Raw Bar para Eventos Privados', langSwitch: 'EN'
+  },
+  en: {
+    heroHeadline: 'The ocean experience your event deserves',
+    heroSub: 'Signature raw bars for private events. We bring the sea to your table — with the elegance and refinement your occasion demands.',
+    servLabel: 'What we offer', servTitle: 'Our services', servSub: 'Every bar is custom designed for your event',
+    s1name: 'Oyster Bar', s1desc: 'Fresh oysters served on ice, with signature sauces and curated accompaniments.',
+    s2name: 'Clams & Shellfish', s2desc: 'Fresh clams and shellfish at their peak, served classic raw bar style.',
+    s3name: 'Tostadas & Ceviches', s3desc: 'Signature seafood tostadas and ceviches crafted with the finest ingredients.',
+    s4name: 'Tuna Ronqueo', s4desc: 'Live gastronomic experience — artisanal tuna butchery performed directly at your event.',
+    upLabel: 'Customization', upTitle: 'Make it yours. No limits.', upSub: 'Every service can be elevated with the most exclusive ingredients from the sea',
+    p1: 'King Crab Legs', p2: 'Caviar', p3: 'Jumbo Shrimp', p4: 'Lobster', p5: 'Sea Urchin', p6: 'Whatever you imagine',
+    upNote: '"The most important thing is to let your imagination soar."',
+    locLabel: 'Coverage', locTitle: 'Where are we?',
+    audLabel: 'Our clients', audTitle: 'Who is it for?',
+    a1title: 'Private events', a1desc: 'Birthdays, family gatherings and intimate celebrations',
+    a2title: 'Wedding planners', a2desc: 'The perfect raw bar for weddings and engagements',
+    a3title: 'Event planners', a3desc: 'Turnkey gourmet solution for your corporate events',
+    ctaBtn: 'Contact us here',
+    formTitle: 'Get a quote', formSub: 'Send us a message and we will get back to you shortly',
+    lNombre: 'First name', lApellido: 'Last name', lTipo: 'Client type', lCel: 'Phone', lEmail: 'Email address', lMsg: 'Message',
+    phNombre: 'Your first name', phApellido: 'Your last name', phEmail: 'your@email.com',
+    phMsg: 'Tell us about your event: date, venue, number of guests and what you have in mind...',
+    optPart: 'Individual', optEmp: 'Corporate',
+    btnSend: 'Send message', btnCancel: 'Cancel',
+    formNote: 'Your message will be sent to contacto@egretta.mx with your form details.',
+    conLabel: 'Contact us', conTitle: 'Ready for your event', conSub: 'Reach out through your preferred channel',
+    emailLabel: 'Email', footerTag: 'Raw Bar for Private Events', langSwitch: 'ES'
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'es' ? 'en' : 'es';
+  var t = texts[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('langBtn').textContent = t.langSwitch;
+  document.querySelectorAll('[data-key]').forEach(function(el) {
+    var k = el.getAttribute('data-key');
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('[data-key-ph]').forEach(function(el) {
+    var k = el.getAttribute('data-key-ph');
+    if (t[k] !== undefined) el.placeholder = t[k];
+  });
+}
+
+function openForm(tipo) {
+  var overlay = document.getElementById('formOverlay');
+  overlay.style.display = 'block';
+  var sel = document.getElementById('f-tipo');
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === tipo) { sel.selectedIndex = i; break; }
+  }
+  overlay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeForm() {
+  document.getElementById('formOverlay').style.display = 'none';
+}
+
+function showStatus(text, ok) {
+  var s = document.getElementById('formStatus');
+  s.style.display = 'block';
+  s.textContent = text;
+  s.style.color = ok ? '#0f6e56' : '#a32d2d';
+}
+
+function submitForm() {
+  var nombre = document.getElementById('f-nombre').value.trim();
+  var apellido = document.getElementById('f-apellido').value.trim();
+  var tipo = document.getElementById('f-tipo').value;
+  var cel = document.getElementById('f-cel').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var msg = document.getElementById('f-msg').value.trim();
+  if (!nombre || !apellido || !email) {
+    showStatus(lang === 'es' ? 'Por favor completa nombre, apellido y correo.' : 'Please fill in first name, last name and email.', false);
+    return;
+  }
+
+  var btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  showStatus(lang === 'es' ? 'Enviando…' : 'Sending…', true);
+
+  var asunto = 'Oyster Chuck / ' + tipo + ' / ' + nombre + ' ' + apellido;
+  var payload = {
+    access_key: WEB3FORMS_ACCESS_KEY,
+    subject: asunto,
+    from_name: 'Oyster Chuck — ' + nombre + ' ' + apellido,
+    name: nombre + ' ' + apellido,
+    email: email,
+    replyto: email,
+    'Tipo de cliente': tipo,
+    'Celular': cel || (lang === 'es' ? 'No proporcionado' : 'Not provided'),
+    'Correo': email,
+    message: msg
+  };
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    if (data.success) {
+      showStatus(lang === 'es' ? '¡Gracias! Tu mensaje fue enviado. Te contactaremos pronto.' : 'Thank you! Your message was sent. We will be in touch soon.', true);
+      document.getElementById('f-nombre').value = '';
+      document.getElementById('f-apellido').value = '';
+      document.getElementById('f-cel').value = '';
+      document.getElementById('f-email').value = '';
+      document.getElementById('f-msg').value = '';
+    } else {
+      showStatus(lang === 'es' ? 'No se pudo enviar. Intenta de nuevo o escríbenos a contacto@egretta.mx' : 'Could not send. Please try again or email contacto@egretta.mx', false);
+    }
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    showStatus(lang === 'es' ? 'No se pudo enviar. Intenta de nuevo o escríbenos a contacto@egretta.mx' : 'Could not send. Please try again or email contacto@egretta.mx', false);
+  });
+}
+</script>
+</body>
+</html>
